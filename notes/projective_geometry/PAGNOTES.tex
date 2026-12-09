@@ -35,6 +35,7 @@
 \newcommand{\la}{\langle}
 \newcommand{\ra}{\rangle}
 \newcommand{\im}{\text{im}\,}
+\newcommand{\Bl}{\text{Bl}}
 \newcommand{\todash}{\dashrightarrow}
 \DeclareMathOperator{\id}{\text{id}}
 \DeclareMathOperator{\rank}{\text{rk}}
@@ -1729,7 +1730,7 @@ With this we go on to establish identical properties to those of affine varietie
 		\end{mydef}
 		Since tangent spaces are given by ideals of local rings and those local rings are equivalent when reduced to dense open subsets, i.e. affine varieties, then many of the intrinsic properties of smoothness are caried over. 
 		\begin{prop}
-			Let $X$ be an irreducibel quasiprojective variety with $a \in X$. Then, 
+			Let $X$ be an irreducible quasiprojective variety with $a \in X$. Then, 
 			\[
 			\dim(T_aX) \geq \dim(X)
 			\]
@@ -1749,8 +1750,216 @@ With this we go on to establish identical properties to those of affine varietie
 			The aim of this section was to redevelop the notion smoothness via the tangent space of a quasiprojective variety. The natural choice is to look locally at affine patches the problem is we aren't sure that the local picture we are getting is invariant on these tangent spaces. Instead we develop the notion of a local ring, which is preserved on dense open subsets. Then we can restablish the canonical vector space isomorphism that allows us to connect the tangent space of a variety to the dual of a quotient ideal. 
 		\end{summary}
 		\subsection{12.4 Blowups}
+			Given a singular quasiprojective variety, it might be natural to ask whether or not there is some way to smooth out those singular points. Perhaps through some parametrization or embedding. This is where the notion of a blowup starts. Beginning with the simplest example, we define the blowup of an affine variety at the origin. 
+			\begin{mydef}
+				The blowup of $\A^n$ at the origin is 
+				\[
+				\Bl_0(\A^n) = \V(x_iy_j - x_jy_i \; | \; 1 \leq i < j \leq n) \subseteq \A^n \times \Proj^{n-1}
+				\]
+				equiped with a blow-up map $\pi : \Bl_0(\A^n) \to \A^n$ which is a restriction of the projection map on the product variety to the first coordinate. 
+			\end{mydef}
+			Lets consider the example of $\Bl_0(\A^2) \subseteq \A^2 \times \Proj^1$. A point here is given by a tuple $((a_1,a_2), [b_1:b_2])$ and by definition we must have $a_1b_2 = a_2b_1$. We can think of $(a_1,a_2)$ being determined by the projective coordinate $[b_1:b_2]$. Once this coordinate is fixed, the scaling says that we now live on a line determined by this projective point. In this way we ca think of the projective points as determining heights of points along the origin shoving a copy of $\Proj^1$ into the origin. We generalize this further:
+			\begin{mydef}
+				Let $X \subseteq \A^n$ be a Zariski-closed set containing the origin. The blow-up of $X$ at the origin is 
+				\[
+				\Bl_0(X) = \overline{\pi^{-1}(X\setminus \{0\})}\subseteq \Bl_0(\A^n)
+				\]
+			\end{mydef}
+			\begin{description}
+				\item[Example:] Let $X = \V(x_1^2 + x_1^3 - x_2^2) \subseteq \A^2$
+				\item[Example:] description
+			\end{description}
 		\subsection{12.5 Theorem on Fiber Dimensions}
+		The goal of this chapter is to essentially generalize the rank nullity theorem of linear algebra. In finite dimension linear algebra this theory lets us inspect the dimensions of fibers and in algebraic geometry, I think frequently the fibers of a regular map tend to be curves that we care about so it would be nice to have some theory. The presentation here is in two parts.
+		\begin{prop}
+			Let $F : X \to Y$ be a regular map of quasiprojective varieties where $X$ is irreducible, then for any $b \in F(X)$ we have
+			\[
+			\dim(F^{-1}(b)) \geq \dim(X) - \dim(\overline{F(X)})
+			\]
+		\end{prop}
+		We talk about the projective closure of $F(X)$ because it is not guaranteed that $F(X)$ will be closed in $Y$ itself. For example consider the regular map $F: \A^2 \to \A^2$ whose image is $F(\A^2) = \A^2 \setminus \{(0,a_2) : a_2 \neq 0\}$ which is not a subvariety of $\A^2$. Note here that for vector spaces we always have equiality rather than inequality. What will be tackled in part 2 of the theorem on fiber dimensions will be the fact that there always exists a non-empty open subset on which we attain equality. We wont prove the above proposition as it will be a consequence of the second part. Before we tackled the second part we will utilize the following lemma.
+		\begin{prop}
+			If $Y$ is an irreducible quasiprojective variety of dimension $d$ and $b \in Y$, then there exists an affine open subset $U \subseteq Y$ with $b \in U$ and regular functions $F_1,\dots,F_d \in K[U]$ such that $\V(F_1,\dots,F_d) = \{b\}$.
+		\end{prop}
+		\begin{prop}[Theorem on Fiber Dimensions P2]
+			Let $F : X \to Y$ be a map of quasiprojective varieties where $X$ is irreduible. Then there exists a non-empty open subset $U \subseteq Y$ such that for $b \in U$, we have $F^{-1}(b) $ or 
+			\[
+			\dim(F^{-1}(b)) = \dim(X) - \dim(\overline{F(X)}).
+			\]
+		\end{prop}
+		\begin{prop}
+			Let $F : X \to Y$ be a surjective regular map where $X$ is projective and $Y$ is irreducible. If $F^{-1}(b)$ is irreducible of the same dimension for every $b \in Y$ then $X$ is irreducible. 
+		\end{prop}
 		\subsection{12.6 Lines on Surfaces}
+		In this section we are moving towards the classical proof that every quadric surface admits 27 lines. To do this we need a couple of new tools and primarily we must first argue that a quadric surface admits A line. In the following sections we will call a projective variety $X \subseteq \Proj^3$ a \emph{surface} in $\Proj^3$ if it is irreducible of dimension 2. 
+		\begin{prop}
+			If $X$ is a surface in $\Proj^3$, then $\I(X)$ is a principal ideal generated by any irreducible polynomial that vanishes on $X$. 
+		\end{prop}
+		\begin{proof}
+			Let $X \subseteq \Proj^3$ be an irreducible projective variety of dimension 2. Then by Corollary 12.23 there exists a homogeneous polynomial $f \in K[x_0,\dots,x_3]$ such that $X = \V(f)$. Since $X$ is irreducible then $f$ must be irreducible so by the projective Nullstelensatz
+			\[
+			\I(\V(f)) = \sqrt{\la f \ra} = \la f \ra.
+			\]
+		\end{proof}
+		With this in mind we define the notion of the degree of a surface.
+		\begin{mydef}{Degree of a Surface}
+			Let $X \subseteq \Proj^3$ be a surface. The degree of $X$ is the polynomial degree of the generator $\I(X)$. 
+		\end{mydef}
+		This notion is well defined because we have established that any surface in $\Proj^3$ is always generated by a principal ideal. Furthermore any two generators of a surface must differ by a scalar multiple allowing us to think of these polynomials ''projectively". 
+		\begin{mydef}{Projectivized Surface Space}
+			Let $K[x_0,\dots,x_3]_d$ be the linear subspace of $K[x_0,\dots,x_3]$ of degree $d$ homogeneous polynomials. Define 
+			\[
+			\Proj_{3,d} = \frac{K[x_0,\dots,x_3]_d \setminus \{0\}}{\sim}
+			\]
+			where $f \sim g$ if and only if there exists a $\lambda \in K\setminus \{0\}$ such that $f = \lambda g$. 
+		\end{mydef}
+		We can think of this as a projective space whose coordinates are indexed by the coefficients of polynomials in $K[x_0,\dots,x_3]_d$ i.e.
+		\[
+		\Proj_{3,d} = \Proj^{{d + 3 \choose d} - 1}.
+		\]
+		A surface $X \subset \Proj^3$ given by $\I(X) = \la f \ra$ can be identified with $[f] \in \Proj_{3,d}$ but not every polynomial in $\Proj_{3,d}$ identifies a surface like $[x_0^d]$ as this polynomial is reducible. With this new projective space we can now show that every degree 2 surface admits at least one line. What we mean by line in this context is the projectivization of a two dimensional subspace of $K^4$. That is let $V \leq K^4$ be two dimensional with basis $\{u,w\}$. A line
+		\[
+		L = \Proj(V) =  \frac{V \setminus \{0\}}{\sim}
+		\]
+		so a point $a \in L$ is given by a linear combination $\alpha w' + \gamma u '$ where $w',u'$ are the projectivization of the basis elements of $V$. Alternatively we can think about the fact that $\alpha a$ where $a \in \Proj^3$ is a family of lines that we move with $\alpha$ so in a sense this is a plane. Then a line in $\Proj^3$ is the intersectino of two planes which can be represented by this linear combination in two projective coordinates.  
+		\begin{prop}
+			Given $[f] \in \Proj_{3,2}$ and $a \in \V(f)$, then there exists at least one line $L \subseteq \Proj^3$ such that $a \in L \subseteq \V(f)$. In particular $\V(f)$ contains infinitely many lines. 
+		\end{prop}
+		\begin{proof}
+			Let $f \in K[x_0,\dots,x_3]_2$ be a homogeneous polynomial of degree two and $a \in \V(f) \subseteq \Proj^3$. Let $a = [a_0:\cdots:a_3]$ and without loss of generality assume that $a_0 = 1$ then $a \in \A^3_0 = \A^3$. If this point were on a line $L$ in $\Proj^3$, then $a$ must vanish on the affine restriction of $L$ which is of the form
+			\[L_b = \{(a_1,a_2,a_3) + t(b_1,b_2,b_3)\} \: | \; t\in K\setminus \{0\}\]
+			for some non-zero point $(b_1,b_2,b_3)$. Note that this point is invariant under scaling so we can think of $b = [b_1:b_2:b_3] \in \Proj^2$. Let $f_0 = f(1,x_1,x_2,x_3)$ be the affine restriction of the defining polynomial and note that $f$ vanishes on $L$ if and only if $f_0$ vanishes on $L_b$. Evaluating at points in $L$
+			\[
+			f_0(a_1 + tb_1,a_2+t_2,a_3+tb_3) = g(b_1,b_2,b_3)t + g(b_1,b_2,b_3)t^2
+			\]
+			where the homogeneous degree 2 polynomial $f$ becomes a mixture of degree 0,1, and 2 power of $t$ and polynomials $g_1$ and $g_2$ homogeneous in degree one and two respectively. Terms with $t^0$ vanish as $f_0$ vanishes on $(a_1,a_2,a_3)$. Then $f_0$ vanishes on terms in $L$ if and only if 
+			\[
+			[b_1:b_2:b_3] \in \V(g_1,g_2) \subseteq \Proj^2.
+			\]
+			By results of dimension theory we know that two homogeneous polynomials in $\Proj^2$ have at least one common vanishing call that $b$. This allows us to conclude that there exists at least one line $L = \overline{L_b} \subseteq \Proj^3$ such that $a \in L \subseteq \V(f)$. Now suppose there are only finitely many lines, this would imply that $\V(f)$ is the finite union of lines contradicting its dimension. 
+		\end{proof}
+		\begin{remark}
+			The key to this proof is that we are essentially giving a recipe to cook up a line contained in any variety described by a single polynomial. If I give you a variety $X$, then fix a point $a \in X$ of interest and look at the affine restriction of the general form of a line $L$. Plugging each linear component to $f$ and solving for the coefficient of the slope gives you a line or possible families of lines through $X$. 
+		\end{remark}
+		The problem with this proof is the reliance on passing lines through the affine restriction. Dimension theory ensured that for a vanishing given by two or less polynomials there must exist a common solution but the second we go $\geq 3$ polynomials we are no longer guaranteed a soltuion. So degree 3 or higher surfaces require a new tool which we call the incidence variety. 
+		\begin{mydef}{Incidence Variety}
+			For $d \geq 1$ the incidence variety of lines on degree-$d$ surfaces is a subset of $\Proj_{3,d} \times \G(2,4)$ is defined 
+			\[
+			\Omega_d = \{([f], L) \; | \; L \subseteq \V(f)\} \subseteq \Proj_{3,d} \times \G(2,4)
+			\]
+		\end{mydef}
+		\begin{description}
+			\item[Example:] We compute $\Omega_1$. Let $[f] \in \Proj_{3,1}$ which corresponds a linear polynomial 
+			\[
+			\alpha_0 x_0 + \cdots \alpha_3 x_3
+			\]
+			up to scaling. Furthermore any line $L \subseteq \G(2,4)$ is given by Plucker coordinates under the Plucker map $P_{2,4}$
+			\[
+			L = [p_{01} : p_{02}:p_{03}:p_{12}:p_{13}:p_{23}].
+			\]
+			Taking $p_{ij} = -p_{ji}$ and $p_{ii} = 0$ then $f$ vanishes on $L$ if and only if 
+			\[
+			f(\alpha_0p_{00} + \cdots + \alpha_0p_{03}, \dots, \alpha_0p_{30}+\cdots+\alpha_3p_{33}) = 0
+			\]
+			which happens only if 
+			\[
+			\alpha_0p_{i0} + \cdots + \alpha_3p_{i3} = 0 \quad\quad \forall i \in \{0,1,2,3\}
+			\]
+			giving us the four defining polynomials of $\Omega_1$. 
+			\item[Example:] We compute $\Omega_2$. Any $[f] \in \Proj_{3,2}$corresponds to a polynomial 
+			\[
+			\alpha_0x_0^2 + \cdots \alpha_3x_3^2
+			\]
+			up to scaling. Furthermore any line $L \subseteq \G(2,4)$ is given by Plucker coordinates under the Plucker map $P_{2,4}$
+			\[
+			L = [p_{01} : p_{02}:p_{03}:p_{12}:p_{13}:p_{23}].
+			\]
+			Taking $p_{ij} = -p_{ji}$ and $p_{ii} = 0$ then $f$ vanishes on $L$ if and only if 
+			\[
+			f(\alpha_0p_{00} + \cdots + \alpha_0p_{03}, \dots, \alpha_0p_{30}+\cdots+\alpha_3p_{33}) = 0
+			\]
+			where each component forms a long polynomial homogeneous in degree 2. These components like for $\Omega_1$ are the polynomials describing $\Omega_2$. 
+		\end{description}
+		In order to use the object we want to prove two things. First that $\Omega_d$ is in fact a projective variety and to determine the dimension. 
+		\begin{prop}
+			The set $\Omega_d$ is a closed subvariety of $\Proj_{3,d} \times \G(2,4)$. In particulare $\Omega_d$ is a projective variety. 
+		\end{prop}
+		\begin{proof}
+			The aim of this proof is to charcterize the condition that $([f], L) \in \Omega_d$ in terms of polynomial contraints on $\Proj_{3,d}$ and the Plucker coordinates of $\G(2,4)$. To do this we utilize the fact that a line $L$ can be viewed as 
+			\[
+			\Proj(V) = \frac{V \setminus \{0\}}{\sim}
+			\]
+			where $\sim$ is identical to that of $\Proj^n$ and $V \subset K^4$ is a two dimensional subspace. Let $\{v,w\}$ be a basis of $V$ and let $K^4 \to V$ be a map where $u \mapsto (u \cdot w)v - (u \cdot v)w$ where $\cdot$ is the standard dot product. Let $u = (a_1,a_2,a_3,a_4)$, $v = (b_0,b_1,b_2,b_3)$, and $w = (c_0,c_1,c_2,c_3)$ then every vector in $V$ can be expressed as 
+			\[
+			(a_{0}p_{00} + a_{3}p_{30}, \cdots, a_{0}p_{30} + \cdots + a_3p_{33})
+			\]
+			were $p_{ij} = b_ic_j - b_jc_i$. Then the condition that $([f],L) \in \Omega_d$ implies that $f$ must vanish on $L$ i.e.
+			\[
+			f(a_{0}p_{00} + a_{3}p_{30}, \cdots, a_{0}p_{30} + \cdots + a_3p_{33}) = 0
+			\]
+			for all $a_0,\dots,a_3 \in K$. We can view this as a polynomial in $a_0,\dots,a_3$ which vanishes if and only if every coefficient of every monomial in $a_0,\dots,a_3$ vanishes.%This being a homogeneous polynomial vanishes on points in a projective variety so every homogeneous component, essentially the coefficients in the given variables, must vanish.
+			Notice that upon expanding the coefficients of $a_0,\dots,a_4$ are polynomial in the coefficients of $f$ and in the Plucker coordinates. This establishes a family of polynomials on which the coefficients of $f$ and Plucker coordinates of $L$ must vanish on showing that $\Omega_d$ is closed in $\Proj_{3,d} \times \G(2,4)$. 
+		\end{proof}
+		Establishing $\Omega_d$ as a subvariety in the product variety $\Proj_{3,d} \times \Omega_d$ allows us to use the regular projection maps onto either factor to glean information about $\Omega_d$. 
+		\begin{prop}
+			For any $d \geq 1$, $\Omega_d$ is irreducible and 
+			\[
+			\dim(\Omega_d) = {d + 3 \choose d} + 2 - d = \dim(\{\Proj_{3,d}\}) + 3 -  d
+			\]
+		\end{prop}
+		\begin{proof}
+			Let $L \in \G(2,4)$ and observe that $L = \V(\ell_0,\ell_1)$ for linear polynomials $\ell_0,\ell_1 \in K[x_0,\dots,x_3]_1$. Observe that $([f],L) \in \pi_2^{-1}(L)$ if and only if $f$ vanshes on $L$ which happens if and only if $f \in \I(L) = \la \ell_0,\ell_1\ra$. Let $W = \la \ell_0,\ell_1\ra \cap K[x_0,\dots,x_3]_d$, then  
+			\[
+			\pi_2^{-1}(L) = \{([f],L) \; | \; f \in W\} \cong \Proj(W). \tag{\text{Fixed $L$}}
+			\]
+			Observe that $W$ is a linear subspace of $K[x_0,\dots,x_3]_d$ hence $\Proj(W)$ is a linear subvariety of $\Proj_{3,d}$ hence $\dim(\Proj(W)) = \dim(W) - 1$. Since $\{\ell_0,\ell_1\}$ is a basis of $W \leq K[x_0,\dots,x_4]$ then we extend to a basis $\{\ell_0,\ell_1,\ell_2,\ell_3\}$ of $K[x_0,\dots, x_3]$ and note that the map $\varphi: K[y_0,\dots,y_3] \to K[x_0,\dots,x_3]$ which takes $y_i$ to $\ell_i$ is a degree preserving isomorphism. Then this isomorphism restricts to 
+			\[
+			\la y_0,y_1 \ra \cap K[y_0,\dots,y_3] \cong \la \ell_0,\ell_1 \ra \cap K[x_0,\dots,x_4]
+			\]
+			which has a basis given by monomials divisible by $y_0$ and $y_1$. Removing the $d+1$ monomials which do not divide $y_0$ and $y_1$, then 
+			\[
+			\dim(W) = {d + 3 \choose 3} - (d + 1)
+			\]
+			hence
+			\[
+			\dim(\pi_2^{-1}(L)) = {d + 3 \choose 3} - d - 2.
+			\]
+			Since $\pi_2$ is a surjective regular map and $\G(2,4)$ is an irreducible variety and each fiber is of the same dimension, then the theorem of equidimensional fibers (12.48) implies that $\Omega_d$ is irreducible.
+		\end{proof}
+		\begin{prop}
+			For any homogeneous cubic polynomial $f \in K[x_0,\dots,x_3]_3$, there exists at least one line $L \subseteq \Proj^3$ such that $L \subseteq \V(f)$. 
+		\end{prop}
+		\begin{proof}
+			Later
+		\end{proof}
+		
 		\subsection{12.7 Lines on Smooth Cubic Surfaces}
+		The goal of this final cummulative section is to prove the following classical statement:
+		\begin{center}
+			Every smooth cubic surface $X \subseteq \Proj^3$ contains 27 lines. 
+		\end{center}
+		As an example we'll find the lines on the Fermat cubic surface $\mcal{F} = \V(x_0^3 + x_1^3 + x_2^3 + x_3^3) \subseteq \Proj^3$. We'll begin by showing that $\mcal{F}$ is smooth. For a surface given by a single irreducible polynomial this means we must show that all four partial derivatives of the polynomial vanish on no point $a \in \mcal{F}$. The partial derivatives are 
+		\[
+		\frac{\partial f}{\partial x_i} = 3x_i^2 \quad\quad \forall i \in \{0,1,2,3\}
+		\]
+		and suppose that they vanish on $a \in \mcal{F}$. That is $3a_i^2 = 0$ which implies that $a_i = 0$ for all $i$ which can not happen in projective space. Therefore $\mcal{F}$ is smooth. Any line in $\Proj^3$ will correspond to a two dimensional subspace, for our four points to live in this subspace two of them must be linear combinations of the other. Then any line will be the vanishing of two linear forms $x_0 = \alpha_2x_2 + \beta_3x_3$ and $x_1 = \gamma_2x_2 + \gamma_3x_3$. A line of this form lives on $\mcal{F}$ if and only if 
+		\[
+		(\alpha_2x_2 + \beta_3x_3)^2 + ( \gamma_2x_2 + \gamma_3x_3)^3 +x_2^3 + x_3^3 = 0
+		\]
+		as a polynomial in $x_2,x_3$. We seek $\alpha_2,\alpha_3,\gamma_2,\gamma_3$ such that the above condition holds. Simplifying we get
+		\[
+		x_2^3(\alpha_2^3 + \gamma_2^3) + x_3^3(\alpha_3^3 + \gamma_3^3) + 3x_2^2x_3(\alpha_2^2\alpha_3 + \gamma_2^2\gamma_3) + 3x_2x_3^2(\alpha_2\alpha_3^2 + \gamma_2\gamma_3^2) = 0
+		\]
+		Since we know $x_0^3 + x_1^3 = -x_2^3 -x_3^3$ then by comparting polynomial coefficients we determine constraints
+		\begin{align}
+			\alpha_2^3 +\gamma_2^3 &= -1 \\
+			\alpha_3^3 + \gamma_3^3 &= -1 \\
+			\alpha_2^2\alpha_3 &= -\beta_2^2\beta_3 \\
+			\alpha_2\alpha_3^2 &= -\beta_2\beta_3^2
+		\end{align}
+		From these constraints we know can determine that not all $\alpha_1,\alpha_2,\gamma_1,\gamma_2$ are zero at the same time. WLOG assume that $\alpha_2 = 0$ then $\gamma_2^3 = -1$,  $\gamma_3^2 = 0$, and $\alpha_3^3 = -1$ parametrizing a line in $\mcal{F}$. Since we are over an algebraically closed field $\gamma_2^3 = -1$ and $\alpha_3^3 = - 1$ then there exists 3 solutions for each. Then we have exactly 9 lines given by these solutions. Let $\zeta = \exp(e^\frac{2\pi i}{3})$, a third root of unity, then since $\gamma_2^3 = -1$ it follows that $\gamma_2 = -\zeta^k$ and $\alpha_3 = -\zeta^j$ for $0 \leq i,j \leq 3$. Since for each of the 9 line there are three further choices for $j,k$ then we have finally 27 lines. This gives us a taste but to prove the more classical statement we require a host of small lemmas. 
+		\begin{prop}
+			Let $X \subseteq \Proj^3$ be a smooth cubic surface. If $L_1,L_2$, and $L_3$ are lines in $X$ such that $L_1 \cap L_2 \cap L_3 \neq \emptyset$, then they all lie in a common plane. 
+		\end{prop}
 	\end{document}
 	

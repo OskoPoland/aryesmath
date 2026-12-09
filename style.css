@@ -1,7 +1,39 @@
 /* Base styles for a simple GitHub Pages site */
-.unstyled {
-  all: revert;
-  color: black;
+.notes-index {
+  display: flow-root;
+  margin-bottom: 2rem;
+}
+
+.notes-index ul {
+  display: block;
+  list-style: disc;
+  margin: 0;
+  padding: 1rem 1rem 1rem 2.5rem;
+  overflow: visible;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+}
+
+.notes-index li {
+  float: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  color: #222;
+}
+
+.notes-index li a {
+  display: inline;
+  padding: 0;
+  color: #0969da;
+  text-align: left;
+  text-decoration: none;
+}
+
+.notes-index li a:hover {
+  background: transparent;
+  color: #0645ad;
+  text-decoration: underline;
 }
 
 * {

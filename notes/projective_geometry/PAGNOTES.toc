@@ -27,5 +27,5 @@
 \contentsline {subsection}{\numberline {4.3}12.3 Local Rings and Tangent Spaces}{37}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}12.4 Blowups}{41}{subsection.4.4}%
 \contentsline {subsection}{\numberline {4.5}12.5 Theorem on Fiber Dimensions}{41}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}12.6 Lines on Surfaces}{41}{subsection.4.6}%
-\contentsline {subsection}{\numberline {4.7}12.7 Lines on Smooth Cubic Surfaces}{41}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.6}12.6 Lines on Surfaces}{42}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}12.7 Lines on Smooth Cubic Surfaces}{45}{subsection.4.7}%
