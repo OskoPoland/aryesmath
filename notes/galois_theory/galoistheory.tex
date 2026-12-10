@@ -156,6 +156,45 @@
 	\end{proof}
 	What we show here is that the isomorphism is independent even of the roots that we choose. Finite extensions by any root are isomorphic to the quotient field containing the root. 
 	\subsection{Algebraic Extensions}
+	Now we classify our extension into two categories. If an element $k \in K$ is the root of some non-zero polynomial $f \in F[x]$ then $\alpha$ is algebraic over $F$. Otherwise we say that $\alpha$ is transcendental over $F$. For example $\sqrt{2} \in \R$ is algebraic over $\Q$ since its the root of the polynomial $x^2 - 2$. We say further that a field extension $K/F$ is algebraic if every element of $K$ is algebraic over $F$. For example the extension $\Q(\sqrt)$ is algebraic over $\Q$ while on the other hand $\R$ is transcendental over $\Q$. 
+	\begin{theorembox}{}
+		Let $\alpha$ be algebraic over $F$. Then there is a unique monic irreducible polynomial $m_\alpha(x) \in F[x]$ which has $\alpha$ as a root. A polynomial $f(x) \in F[x]$ has $\alpha$ as a root if and only if $m_\alpha | f(x)$.
+	\end{theorembox}
+	\begin{proof}
+		Let $p(x) \in F[x]$ be a polynomial of minimal degree with $\alpha$ as a root. If $p(x)$ were reducible then $p(x) = f(x)g(x)$ for polynomials $f,g$ of degree less than $p$. As $p(\alpha) = f(\alpha)g(\alpha) = 0$ and as we are over a field, then WLOG $f(\alpha) = 0$ contradicting the minimality of $p$. Now suppose that $f(x) \in F[x]$ is some polynomial with $\alpha$ as a root, then by the Euclidean algorithm there exist polynomials $f,r \in F[x]$ such that
+		\[
+		f(x) = q(x)g(x) + r(x)
+		\]
+		where $\deg(r) < \deg(g)$. Then 
+		\[
+		f(\alpha) = q(\alpha)g(\alpha) + r(\alpha) = 0
+		\]
+		implies $r(\alpha) = 0$ contradicting the minimality of $g$. Then $r$ must be the zero polynomial and we may conclude that $g$ divides any polynomial with $\alpha$ as a root. 
+	\end{proof}
+	\begin{theorembox}{}
+		Let $\alpha$ be algebraic over $F$, then 
+		\[
+		[F(\alpha) : F] = \deg m_\alpha = \deg \alpha
+		\]
+	\end{theorembox}
+	\begin{proof}
+		We have established that 
+		\[
+		F(\alpha) = \frac{F[x]}{(m_\alpha(x))}
+		\]
+		which is a field extension over $F$ with basis given by cosets $\{1, \theta, \dots, \theta^{\deg m_\alpha}\}$ then $[F(\alpha) : F] = \deg m_\alpha$. 
+	\end{proof}
+	With this we provide a nice characterization for when an element is algebraic by looking at the simple field extension.
+	\begin{theorembox}{}
+		The element $\alpha$ is algebraic over $F$ if and only if the simple extension $F(\alpha)/F$ is finite.
+	\end{theorembox}
+	\begin{proof}
+		Suppose that $\alpha$ is algebraic over $F$, then the degree of the extension is equivalent to the degree of the minimal polynomial $m_\alpha$. This is by definition finite. Suppose that $F(\alpha)/F$ has degree $n$, then there exist linearly dependent elements $1,\alpha,\alpha^2,\dots,\alpha^{n}$. Then 
+		\[
+		b_0 + b_1\alpha + \cdots + b_{n}\alpha^{n} = 0
+		\]
+		for some $b_i \in F$ not all zero. Therefore $\alpha$ is algebraic over $F$. 
+	\end{proof}
 	\subsection{Extension Fields}
 	\subsection{Splitting Fields \& Algebraic Closures}
 	\subsection{Separable \& Inseparable Extensions}
