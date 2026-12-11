@@ -17,7 +17,8 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 
-\setlength{\parindent}{1.5em}
+\setlength{\parskip}{1em}
+\setlength{\parindent}{0em}
 \newtheorem{definition}{Definition}[section]
 \newtheorem{theorem}{Theorem}[section]
 \newcommand{\bb}[1]{\mathbb{#1}}
@@ -1954,12 +1955,58 @@ With this we go on to establish identical properties to those of affine varietie
 		\begin{align}
 			\alpha_2^3 +\gamma_2^3 &= -1 \\
 			\alpha_3^3 + \gamma_3^3 &= -1 \\
-			\alpha_2^2\alpha_3 &= -\beta_2^2\beta_3 \\
-			\alpha_2\alpha_3^2 &= -\beta_2\beta_3^2
+			\alpha_2^2\alpha_3 &= -\gamma_2^2\gamma_3 \\
+			\alpha_2\alpha_3^2 &= -\gamma_2\gamma_3^2
 		\end{align}
 		From these constraints we know can determine that not all $\alpha_1,\alpha_2,\gamma_1,\gamma_2$ are zero at the same time. WLOG assume that $\alpha_2 = 0$ then $\gamma_2^3 = -1$,  $\gamma_3^2 = 0$, and $\alpha_3^3 = -1$ parametrizing a line in $\mcal{F}$. Since we are over an algebraically closed field $\gamma_2^3 = -1$ and $\alpha_3^3 = - 1$ then there exists 3 solutions for each. Then we have exactly 9 lines given by these solutions. Let $\zeta = \exp(e^\frac{2\pi i}{3})$, a third root of unity, then since $\gamma_2^3 = -1$ it follows that $\gamma_2 = -\zeta^k$ and $\alpha_3 = -\zeta^j$ for $0 \leq i,j \leq 3$. Since for each of the 9 line there are three further choices for $j,k$ then we have finally 27 lines. This gives us a taste but to prove the more classical statement we require a host of small lemmas. 
+		
+		The first main lemma we tackle considers what happens to lines that have non-empty intersection but aren't coplanar. Given any $L \subseteq \Proj^3$ then we can view $L = \V(\ell_0,\ell_1)$ where $\ell_0,\ell_1$ are linear homogeneous polynomials. Their coefficient vectors $(c_{1i},\dots,c_{4i}) \in K^4$ for $i \in \{0,1\}$ form a linearly independent set that can be extended by $u,v \in K^4$ such that the matrix 
+		\[
+		M_{x,y}\begin{bmatrix}
+			c_{11} & \cdots & c_{14} \\
+			c_{21} & \cdots & c_{24} \\
+			u_1 & \cdots &u_4 \\
+			v_1 & \cdots & v_4
+		\end{bmatrix}
+		\]
+		is a respresentation of the subspace spanned by these vectors which is exactly $K^4$. Furthermore this matrix is invertible so induces a projective equivalence $F_{x,y} : \Proj^4 \to \Proj^4$ where $a \mapsto M_{x,y}a$. If $a \in L$, then $M_{x,y}a = [0:0: * :*]  \in \V(x,y)$. This process can be done to place any line in vanishing of any pair of axes by moving around the rows the coefficient vectors live in. Similar a plane $P \subseteq \Proj^3$ is given by the vanishing of a single linear homogeneous equation. Then applying an identical process we can generate a projective equivalence i.e. a change of basis that will send the plane to any one of the coordinate planes. As a result, any collection of coplanar lines $L_1,\dots,L_k$ under a projective equivalence will be sent to the same vanishing set i.e. mapped to the same coordinate planes.
 		\begin{prop}
 			Let $X \subseteq \Proj^3$ be a smooth cubic surface. If $L_1,L_2$, and $L_3$ are lines in $X$ such that $L_1 \cap L_2 \cap L_3 \neq \emptyset$, then they all lie in a common plane. 
+		\end{prop}
+		\begin{proof}
+			Assume that $X$ contains three lines that have non-empty intersection and are not coplanar. As commented on above we may take each line, via a projective equivalence to the vanishings $\V(x,y), \V(x,z)$ and $\V(y,z)$ respectively and ensuring that these lines meet at $[0:0:0:1]$. Taking $\I(X) = \la f \ra$, then $f$ must vanish on each of these vanishing sets hence each of the terms of $f$ must be divisible by at least two of the univariate terms. Then 
+			\[
+			f = xy\ell_1 + xz\ell_2 + yz \ell_3 \quad\quad \ell_1,\ell_2,\ell_3 \in K[x_0,\dots,x_4]_1
+			\]
+			and compuitng the partial derivatives 
+			\begin{align}
+				\frac{\partial f}{\partial w} &= xy\frac{\partial \ell_1}{\partial w} + xz\frac{\partial \ell_2}{\partial w} + yz\frac{\partial \ell_3}{\partial w} \\
+				\frac{\partial f}{\partial x} &= y\ell_1 + xy\frac{\partial \ell_1}{\partial w} + z\ell_2 + xz \frac{\partial \ell_2}{\partial w} + yz \frac{\partial \ell_3}{\partial w} \\
+				\frac{\partial f}{\partial y} &= x\ell_1 + xy\frac{\partial \ell_1}{\partial y} + xz\frac{\partial \ell_1}{\partial y} + z\ell_3 + yz\frac{\partial \ell_3}{\partial y}\\
+				\frac{\partial f}{\partial z} &= xy\frac{\partial \ell_1}{\partial z} + x\ell_2 + xz\frac{\partial \ell_2}{\partial z} + y\ell_3 + yz\frac{\partial \ell_3}{\partial z}
+			\end{align}
+			which vanish on $[1:0:0:0]$ hence $X$ is sigular contradicting the smoothness assumption.
+		\end{proof}
+		A standard way to imagine a line on a surface is to intersect a surface with a plane. The next lemma characterizes the possible results of doing just that. 
+		\begin{prop}
+			Let $X \subseteq \Proj^3$ be a smooth cubic surface and let $P \subseteq \Proj^3$ be a plane. Then $X \cap P$ is exactly one of the following:
+			\begin{enumerate}
+				\item An irreducible curve of degree 3 in $P$. 
+				\item A union of a line and an irreducible curve of degree two in $P$. 
+				\item A union of three distinct lines in $P$. 
+			\end{enumerate}
+		\end{prop}
+		\begin{prop}
+			If $g = ax^2 + by^2 + cz^2 + dxy + eyz + fyz \in K[x,y,z]$ then $g$ is irreducible if and only if 
+			\[
+			4abc +def - af^2 - be^2 -cd^2 = 0.
+			\]
+		\end{prop}
+		\begin{prop}
+			Let $X \subseteq \Proj^3$ be a smooth cubic surface and $L \subseteq X$ a line. Then there are exactly 5 planes $P$ contiaining $L$ for which $P \cap L$ is a union of three lines. As a consequence $L$ intersects exactly 10 other lines in $X$. 
+		\end{prop}
+		\begin{prop}
+			Classical theorem
 		\end{prop}
 	\end{document}
 	
